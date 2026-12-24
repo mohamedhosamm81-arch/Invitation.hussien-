@@ -448,14 +448,6 @@ async function loadWishes() {
   }
 }
 
-$("#wish-tabs").addEventListener("click", (e) => {
-  const tab = e.target.closest(".tab");
-  if (!tab) return;
-  wall.filter = tab.dataset.filter;
-  $$(".tab").forEach((t) => { const on = t === tab; t.classList.toggle("is-active", on); t.setAttribute("aria-selected", String(on)); });
-  renderWall();
-});
-
 // live character counter
 const wishMsg = $("#wish-message"), wishCount = $("#wish-count");
 const charLen = (s) => [...s].length;

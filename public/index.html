@@ -178,21 +178,11 @@
           <label for="wish-website">Website</label>
           <input id="wish-website" name="website" type="text" tabindex="-1" autocomplete="off">
         </div>
-        <p class="notice">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-          تنبيه: رسالتك واسمك هيظهروا لكل اللي معاه رابط الدعوة.
-        </p>
         <p class="form__error" id="wish-error" role="alert"></p>
         <button class="btn btn--gold btn--block" id="wish-submit" type="submit">انشر التهنئة</button>
       </form>
 
       <div class="wall">
-        <div class="tabs" role="tablist" aria-label="فلترة التهاني" id="wish-tabs">
-          <button class="tab is-active" role="tab" aria-selected="true" data-filter="all" id="tab-all">الكل <b data-count="all">٠</b></button>
-          <button class="tab" role="tab" aria-selected="false" data-filter="groom" id="tab-groom">لـ<span data-bind="groom"></span> <b data-count="groom">٠</b></button>
-          <button class="tab" role="tab" aria-selected="false" data-filter="bride" id="tab-bride">لـ<span data-bind="bride"></span> <b data-count="bride">٠</b></button>
-          <button class="tab" role="tab" aria-selected="false" data-filter="both" id="tab-both">للعروسين <b data-count="both">٠</b></button>
-        </div>
         <div class="wall__list" id="wish-list" aria-live="polite"></div>
         <p class="wall__empty" id="wish-empty" hidden>لسه مفيش تهاني هنا… كن أول واحد يكتب ✨</p>
         <p class="wall__status" id="wish-status"></p>
