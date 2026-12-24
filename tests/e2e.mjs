@@ -62,15 +62,6 @@ ok(ics.includes("DTSTART:20270120T180000Z") && ics.includes("BEGIN:VEVENT"), ".i
 await A.keyboard.press("Escape");
 await shot(A, "04-event");
 
-/* ---------- 6. RSVP ---------- */
-await A.locator("#rsvp").scrollIntoViewIfNeeded();
-await A.waitForTimeout(600);
-await A.fill("#rsvp-name", "محمد حسام");
-await A.click("#count-plus");
-await A.click("#rsvp-submit");
-const wa = await A.evaluate(() => window.__opened.at(-1));
-ok(wa && wa.startsWith("https://wa.me/") && decodeURIComponent(wa).includes("محمد حسام"), "RSVP opens WhatsApp with name");
-
 /* ---------- 7. Wishes: post in A, see it permanently in B ---------- */
 await B.goto(BASE, { waitUntil: "networkidle" });
 await B.click("#open-envelope", { force: true });

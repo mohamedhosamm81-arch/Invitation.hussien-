@@ -355,33 +355,6 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") toggleCal(
 calMenu.addEventListener("click", () => setTimeout(() => toggleCal(false), 50));
 
 /* =========================================================
-   6. RSVP via WhatsApp
-   ========================================================= */
-const countInput = $("#rsvp-count");
-const clampCount = (n) => Math.max(1, Math.min(20, Number.isFinite(n) ? n : 1));
-$("#count-plus").addEventListener("click", () => (countInput.value = clampCount(+countInput.value + 1)));
-$("#count-minus").addEventListener("click", () => (countInput.value = clampCount(+countInput.value - 1)));
-$$('#rsvp-form input[name="attend"]').forEach((r) =>
-  r.addEventListener("change", () => ($("#rsvp-count-field").hidden = $('#rsvp-form input[name="attend"]:checked').value === "no"))
-);
-$("#rsvp-name").addEventListener("input", () => { if ($("#rsvp-error").textContent) $("#rsvp-error").textContent = ""; });
-$("#rsvp-form").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const name = $("#rsvp-name").value.trim().slice(0, 40);
-  const err = $("#rsvp-error");
-  if (!name) { err.textContent = "من فضلك اكتب اسمك الأول 🌸"; $("#rsvp-name").focus(); return; }
-  err.textContent = "";
-  const attending = $('#rsvp-form input[name="attend"]:checked').value === "yes";
-  const count = clampCount(parseInt(countInput.value, 10));
-  const couple = `${CONFIG.groom.ar} و${CONFIG.bride.ar}`;
-  const text = attending
-    ? `أهلاً 🌸\nأنا ${name}، وبأكّد حضوري لخطوبة ${couple} إن شاء الله 💍\nعدد الأفراد: ${count}\nألف مبروك! 🤍`
-    : `أهلاً 🌸\nأنا ${name}، للأسف مش هقدر أحضر خطوبة ${couple} 💔\nبس قلبي معاكم، وألف مبروك! 🤍`;
-  window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-  toast(attending ? "شكراً! مستنيينك تنوّرنا 🤍" : "شكراً لذوقك 🤍");
-});
-
-/* =========================================================
    8. Share
    ========================================================= */
 async function share() {
