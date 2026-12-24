@@ -306,12 +306,20 @@ async function share() {
     window.open(`https://wa.me/?text=${encodeURIComponent(`${data.text}\n${data.url}`)}`, "_blank", "noopener");
   }
 }
-$("#btn-share").addEventListener("click", share);
-$("#btn-share-bottom").addEventListener("click", share);
-$("#btn-celebrate")?.addEventListener("click", () => {
+const zaghroutaAudio = $("#zaghrouta-audio");
+if (zaghroutaAudio && CONFIG.zaghroutaSound) zaghroutaAudio.src = CONFIG.zaghroutaSound;
+function celebrateZaghrouta() {
+  if (zaghroutaAudio && CONFIG.zaghroutaSound) {
+    zaghroutaAudio.currentTime = 0;
+    zaghroutaAudio.play().catch(() => {});
+  }
   if (reduceMotion.matches) toast("🎉 ألف مبروك! 🎉");
   else confettiBurst();
-});
+}
+$("#btn-share").addEventListener("click", share);
+$("#btn-share-bottom").addEventListener("click", share);
+$("#btn-celebrate")?.addEventListener("click", celebrateZaghrouta);
+$("#btn-zaghrouta-fab")?.addEventListener("click", celebrateZaghrouta);
 
 /* =========================================================
    7. Public wishes wall

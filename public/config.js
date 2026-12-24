@@ -9,6 +9,7 @@ const CONFIG = {
   groom: { ar: "حسين", en: "Hussien", initial: "ح" },
   bride: { ar: "جومانا", en: "Gomana", initial: "ج" },
   couplePhoto: "/assets/couple.jpg",
+  zaghroutaSound: "/assets/zaghrouta.mp3",
 
   // Event ----------------------------------------------------
   eventTitle: "خطوبة",
