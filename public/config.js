@@ -8,6 +8,7 @@ const CONFIG = {
   // Couple ---------------------------------------------------
   groom: { ar: "حسين", en: "Hussien", initial: "ح" },
   bride: { ar: "جومانا", en: "Gomana", initial: "ج" },
+  couplePhoto: "/assets/couple.jpg",
 
   // Event ----------------------------------------------------
   eventTitle: "خطوبة",

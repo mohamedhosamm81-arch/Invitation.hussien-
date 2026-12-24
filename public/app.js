@@ -50,6 +50,11 @@ $$("[data-bind]").forEach((el) => {
   if (v !== undefined) el.textContent = v;
 });
 const recipientLabel = { groom: CONFIG.groom.ar, bride: CONFIG.bride.ar, both: "العروسين" };
+const couplePhoto = $("#couple-photo");
+if (couplePhoto) {
+  if (CONFIG.couplePhoto) { couplePhoto.src = CONFIG.couplePhoto; couplePhoto.alt = `${CONFIG.groom.ar} و${CONFIG.bride.ar}`; }
+  else $("#couple-polaroid")?.setAttribute("hidden", "");
+}
 
 /* =========================================================
    1. Envelope gate
