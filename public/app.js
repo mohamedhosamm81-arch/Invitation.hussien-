@@ -63,6 +63,7 @@ const gate = $("#gate");
 function openInvitation() {
   if (gate.classList.contains("is-opening")) return;
   gate.classList.add("is-opening");
+  celebrateZaghrouta();
   const delay = reduceMotion.matches ? 50 : 1900;
   setTimeout(() => {
     gate.classList.add("is-gone");
