@@ -3,9 +3,6 @@
  *  INVITATION SETTINGS — edit this file only.
  *  إعدادات الدعوة — عدّل هذا الملف فقط.
  * ============================================================
- * This file is used by the page (browser) AND by the Worker
- * (to build the WhatsApp / Open Graph preview), so every change
- * here shows up everywhere after you redeploy.
  */
 const CONFIG = {
   // Couple ---------------------------------------------------
@@ -52,6 +49,12 @@ const CONFIG = {
     title: "دعوة خطوبة حسين و جومانا 💍",
     description: "يسعدنا حضوركم ومشاركتكم فرحتنا — الأربعاء ٢٠ يناير ٢٠٢٧، الساعة ٨ مساءً في قاعة الملك",
     image: "/assets/og-image.jpg", // 1200×630
+  },
+
+  // Permanent wishes wall storage (Supabase) -----------------
+  supabase: {
+    url: "https://exqwrqcpbjyydmdmikuj.supabase.co",
+    key: "sb_publishable_1B2tO1HlWl74BxsScNi0UA_K4wqJ4Kb",
   },
 };
 

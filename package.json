@@ -1,14 +1,10 @@
 {
   "name": "hussien-gomana-invitation",
   "version": "1.0.0",
-  "description": "Engagement invitation for Hussien & Gomana (Cloudflare Workers + D1)",
+  "description": "White & Cafe engagement invitation for Hussien & Gomana (Vercel + Supabase)",
   "scripts": {
-    "setup:local": "node -e \"const fs=require('fs');if(!fs.existsSync('.dev.vars'))fs.copyFileSync('.dev.vars.example','.dev.vars')\" && npm run db:init:local",
-    "dev": "wrangler dev",
-    "dev:lan": "wrangler dev --ip 0.0.0.0",
-    "db:init:local": "wrangler d1 execute hussien-gomana-wishes --local --file=./schema.sql",
-    "db:init:remote": "wrangler d1 execute hussien-gomana-wishes --remote --file=./schema.sql",
-    "deploy": "wrangler deploy",
+    "dev": "npx serve public -l 8787",
+    "deploy": "npx vercel --prod",
     "og-image": "node tools/render-og.mjs",
     "music": "node tools/generate-music.mjs && ffmpeg -y -i /tmp/music.wav -ac 1 -b:a 64k public/assets/music.mp3"
   },
@@ -23,6 +19,8 @@
   "homepage": "https://github.com/mohamedhosamm81-arch/Invitation.hussien-#readme",
   "devDependencies": {
     "playwright": "^1.66.1",
+    "serve": "^14.2.8",
+    "vercel": "^69.10.0",
     "wrangler": "^4.177.0"
   },
   "allowScripts": {

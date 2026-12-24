@@ -150,7 +150,7 @@ function startPetals() {
   const hero = $("#hero");
   const dpr = Math.min(devicePixelRatio || 1, 2);
   let w, h, petals = [], running = true, raf;
-  const colors = ["#f3dfa8", "#e6c98b", "#f6efe1", "#d4af6a", "#f2d3c4"];
+  const colors = ["#d6b896", "#b88b61", "#efe3d3", "#8c623d", "#f8f1e7"];
 
   function resize() {
     w = hero.clientWidth; h = hero.clientHeight;
@@ -200,7 +200,7 @@ function startPetals() {
 /* =========================================================
    Confetti + fireworks (shared particle engine)
    ========================================================= */
-const GOLDS = ["#f3dfa8", "#d4af6a", "#fff7dc", "#e9c77b", "#f6efe1", "#b88d45"];
+const GOLDS = ["#a6774e", "#d6b896", "#654834", "#f5ede0", "#c89f72", "#ffffff"];
 function confettiBurst() {
   if (reduceMotion.matches) return;
   const canvas = $("#confetti");
@@ -448,16 +448,25 @@ function renderWall(newIds = new Set()) {
   wall.empty.hidden = shown.length > 0;
 }
 
+const SB_HEADERS = {
+  apikey: CONFIG.supabase.key,
+  Authorization: `Bearer ${CONFIG.supabase.key}`,
+  "content-type": "application/json",
+};
+
 async function loadWishes() {
   try {
-    const res = await fetch("/api/wishes", { headers: { accept: "application/json" }, cache: "no-store" });
+    const res = await fetch(
+      `${CONFIG.supabase.url}/rest/v1/wishes?select=id,name,recipient,message,created_at&order=created_at.desc&limit=300`,
+      { headers: { apikey: CONFIG.supabase.key, Authorization: `Bearer ${CONFIG.supabase.key}`, accept: "application/json" }, cache: "no-store" }
+    );
     if (!res.ok) throw new Error(res.status);
-    const data = await res.json();
+    const list = await res.json();
     const fresh = new Set();
-    data.wishes.forEach((w) => { if (!wall.first && !wall.seen.has(w.id)) fresh.add(w.id); wall.seen.add(w.id); });
-    const changed = wall.first || fresh.size || data.wishes.length !== wall.items.length ||
-      data.wishes.some((w, i) => wall.items[i]?.id !== w.id);
-    wall.items = data.wishes;
+    list.forEach((w) => { if (!wall.first && !wall.seen.has(w.id)) fresh.add(w.id); wall.seen.add(w.id); });
+    const changed = wall.first || fresh.size || list.length !== wall.items.length ||
+      list.some((w, i) => wall.items[i]?.id !== w.id);
+    wall.items = list;
     wall.first = false;
     if (changed) renderWall(fresh);
     wall.status.textContent = "";
@@ -493,33 +502,33 @@ $("#wish-form").addEventListener("submit", async (e) => {
   const message = wishMsg.value.trim();
   const recipient = $('#wish-form input[name="recipient"]:checked')?.value || "both";
   err.textContent = "";
+  if ($("#wish-website").value.trim() !== "") return;
   if (!name) { err.textContent = "اكتب اسمك عشان العرسان يعرفوا مين صاحب الكلام الحلو ده 🌸"; $("#wish-name").focus(); return; }
   if (charLen(name) > 40) { err.textContent = "الاسم لازم يكون ٤٠ حرف أو أقل"; return; }
   if (!message) { err.textContent = "اكتب رسالتك الأول ✍️"; wishMsg.focus(); return; }
   if (charLen(message) > 300) { err.textContent = "الرسالة لازم تكون ٣٠٠ حرف أو أقل"; return; }
+  if (/(https?:\/\/|www\.)/i.test(name + " " + message)) { err.textContent = "ممنوع الروابط في التهاني"; return; }
+  if (formStarted && Date.now() - formStarted < 2000) { err.textContent = "على مهلك 🙂 استنى ثواني وابعت تاني"; return; }
 
   btn.disabled = true;
   btn.textContent = "بننشر تهنئتك…";
   try {
-    const res = await fetch("/api/wishes", {
+    const res = await fetch(`${CONFIG.supabase.url}/rest/v1/wishes`, {
       method: "POST",
-      headers: { "content-type": "application/json", accept: "application/json" },
-      body: JSON.stringify({
-        name, message, recipient,
-        website: $("#wish-website").value, // honeypot
-        elapsed: formStarted ? Date.now() - formStarted : 0,
-      }),
+      headers: { ...SB_HEADERS, Prefer: "return=representation" },
+      body: JSON.stringify({ name, message, recipient }),
     });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || "حصلت مشكلة، جرّب تاني بعد شوية");
-    if (data.wish) {
-      wall.seen.add(data.wish.id);
-      wall.items = [data.wish, ...wall.items.filter((w) => w.id !== data.wish.id)];
-      if (wall.filter !== "all" && wall.filter !== data.wish.recipient) {
+    const rows = await res.json().catch(() => null);
+    if (!res.ok) throw new Error(rows?.message || "حصلت مشكلة، جرّب تاني بعد شوية");
+    const wish = Array.isArray(rows) ? rows[0] : rows;
+    if (wish) {
+      wall.seen.add(wish.id);
+      wall.items = [wish, ...wall.items.filter((w) => w.id !== wish.id)];
+      if (wall.filter !== "all" && wall.filter !== wish.recipient) {
         wall.filter = "all";
         $$(".tab").forEach((t) => { const on = t.dataset.filter === "all"; t.classList.toggle("is-active", on); t.setAttribute("aria-selected", String(on)); });
       }
-      renderWall(new Set([data.wish.id]));
+      renderWall(new Set([wish.id]));
     }
     wishMsg.value = "";
     wishMsg.dispatchEvent(new Event("input"));
