@@ -308,13 +308,36 @@ async function share() {
   }
 }
 const zaghroutaAudio = $("#zaghrouta-audio");
-if (zaghroutaAudio && CONFIG.zaghroutaSound) {
-  zaghroutaAudio.src = CONFIG.zaghroutaSound;
-  zaghroutaAudio.volume = 1;
-  zaghroutaAudio.load();
+let audioCtx = null, zaghroutaBuffer = null, zaghroutaLoading = false;
+function loadZaghroutaBuffer() {
+  if (zaghroutaLoading || zaghroutaBuffer || !CONFIG.zaghroutaSound) return;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return;
+  zaghroutaLoading = true;
+  audioCtx = audioCtx || new Ctx();
+  fetch(CONFIG.zaghroutaSound)
+    .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
+    .then((buf) => audioCtx.decodeAudioData(buf))
+    .then((decoded) => { zaghroutaBuffer = decoded; })
+    .catch(() => {});
+}
+if (CONFIG.zaghroutaSound) {
+  if (zaghroutaAudio) zaghroutaAudio.volume = 1;
+  loadZaghroutaBuffer();
 }
 function celebrateZaghrouta() {
-  if (zaghroutaAudio && CONFIG.zaghroutaSound) {
+  let playedViaCtx = false;
+  try {
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    if (audioCtx && zaghroutaBuffer) {
+      const src = audioCtx.createBufferSource();
+      src.buffer = zaghroutaBuffer;
+      src.connect(audioCtx.destination);
+      src.start(0);
+      playedViaCtx = true;
+    }
+  } catch {}
+  if (!playedViaCtx && zaghroutaAudio && CONFIG.zaghroutaSound) {
     try {
       if (zaghroutaAudio.readyState > 0 && zaghroutaAudio.currentTime > 0) zaghroutaAudio.currentTime = 0;
       const p = zaghroutaAudio.play();
