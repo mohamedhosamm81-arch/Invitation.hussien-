@@ -34,9 +34,6 @@ const CONFIG = {
   // International format, digits only, no "+" or leading zeros: 2010XXXXXXXX
   whatsappNumber: "201000000000",
 
-  // Music (file inside /public, or a full https:// URL)
-  music: { src: "/assets/music.mp3", volume: 0.45 },
-
   // Texts ----------------------------------------------------
   verse: {
     text: "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً",

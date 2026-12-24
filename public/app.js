@@ -52,58 +52,12 @@ $$("[data-bind]").forEach((el) => {
 const recipientLabel = { groom: CONFIG.groom.ar, bride: CONFIG.bride.ar, both: "العروسين" };
 
 /* =========================================================
-   Music
-   ========================================================= */
-const audio = $("#bg-music");
-const musicBtn = $("#btn-music");
-audio.src = CONFIG.music.src;
-audio.volume = CONFIG.music.volume ?? 0.5;
-let wantMusic = true;
-
-function setMusicUI(playing) {
-  musicBtn.setAttribute("aria-pressed", String(playing));
-  musicBtn.setAttribute("aria-label", playing ? "إيقاف الموسيقى" : "تشغيل الموسيقى");
-  musicBtn.classList.toggle("is-playing", playing);
-}
-async function playMusic() {
-  try {
-    await audio.play();
-    setMusicUI(true);
-  } catch {
-    setMusicUI(false);
-  }
-}
-function fadeIn() {
-  const target = CONFIG.music.volume ?? 0.5;
-  audio.volume = 0;
-  playMusic();
-  if (reduceMotion.matches) { audio.volume = target; return; }
-  let v = 0;
-  const id = setInterval(() => {
-    v = Math.min(target, v + target / 25);
-    audio.volume = v;
-    if (v >= target) clearInterval(id);
-  }, 80);
-}
-musicBtn.addEventListener("click", () => {
-  if (audio.paused) { wantMusic = true; playMusic(); }
-  else { wantMusic = false; audio.pause(); setMusicUI(false); }
-});
-audio.addEventListener("pause", () => setMusicUI(false));
-audio.addEventListener("play", () => setMusicUI(true));
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) audio.pause();
-  else if (wantMusic && document.body.classList.contains("is-open")) playMusic();
-});
-
-/* =========================================================
    1. Envelope gate
    ========================================================= */
 const gate = $("#gate");
 function openInvitation() {
   if (gate.classList.contains("is-opening")) return;
   gate.classList.add("is-opening");
-  fadeIn();
   const delay = reduceMotion.matches ? 50 : 1900;
   setTimeout(() => {
     gate.classList.add("is-gone");
