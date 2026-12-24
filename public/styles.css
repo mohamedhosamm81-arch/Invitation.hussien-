@@ -240,8 +240,8 @@ a { color: var(--gold-light); }
 .hero__content {
   position: relative;
   text-align: center;
-  width: min(100%, 430px);
-  padding: 54px 26px 46px;
+  width: min(100%, 440px);
+  padding: 110px 32px 46px;
 }
 /* royal arch frame */
 .hero__content::before, .hero__content::after {
@@ -252,7 +252,7 @@ a { color: var(--gold-light); }
 }
 .hero__content::before { inset: 0; }
 .hero__content::after { inset: 9px 9px 0; border-color: var(--line); }
-.crown { width: 64px; margin: -98px auto 34px; color: var(--gold); filter: drop-shadow(0 0 12px hsl(40 55% 63% / .4)); }
+.crown { width: 64px; margin: -154px auto 86px; color: var(--gold); filter: drop-shadow(0 0 12px hsl(40 55% 63% / .4)); }
 .hero__kicker { margin: 0; color: var(--ivory-dim); font-size: 1rem; }
 .hero__event {
   margin: 2px 0 6px;
