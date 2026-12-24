@@ -1,0 +1,4 @@
+/* Loaded only when JavaScript is disabled */
+.gate { display: none !important; }
+body.is-locked { overflow: auto; height: auto; }
+.reveal { opacity: 1 !important; transform: none !important; }

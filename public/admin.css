@@ -1,0 +1,18 @@
+.admin__wrap { min-height: 100svh; }
+.admin__note { margin: 0; color: var(--ivory-dim); font-size: .95rem; }
+.admin__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.admin__stats { margin: 0; color: var(--ivory-dim); }
+.admin__bar-actions { display: flex; gap: 8px; }
+.btn--sm { min-height: 40px; padding: 8px 16px; font-size: .9rem; }
+.admin .tabs { margin: 0; padding-inline: 2px; }
+.wish.is-hidden { opacity: .62; background: linear-gradient(180deg, hsl(40 15% 80%), hsl(40 12% 72%)); }
+.wish__badge { display: inline-block; margin-inline-start: 6px; padding: 2px 10px; border-radius: 999px; background: hsl(4 60% 45%); color: #fff; font-size: .75rem; font-weight: 700; }
+.wish__actions { display: flex; gap: 8px; margin-top: 12px; }
+.wish__actions button {
+  flex: 1; min-height: 42px; border: 0; border-radius: 10px; font-weight: 700; font-size: .9rem;
+  background: var(--navy-850); color: var(--gold-light);
+}
+.wish__actions .danger { background: hsl(4 55% 42%); color: #fff; }
+.wish__actions button[disabled] { opacity: .5; }
+.admin__back { margin-top: 32px; }
+.admin__back a { color: var(--gold-light); }

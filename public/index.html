@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>دعوة خطوبة حسين و جومانا</title>
+  <meta name="description" content="يسعدنا حضوركم ومشاركتكم فرحتنا — الأربعاء ٢٠ يناير ٢٠٢٧، الساعة ٨ مساءً في قاعة الملك">
+  <meta name="theme-color" content="#0a1330">
+
+  <!-- Open Graph (the Worker rewrites these from config.js with absolute URLs) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:title" content="دعوة خطوبة حسين و جومانا 💍">
+  <meta property="og:description" content="يسعدنا حضوركم ومشاركتكم فرحتنا — الأربعاء ٢٠ يناير ٢٠٢٧، الساعة ٨ مساءً في قاعة الملك">
+  <meta property="og:image" content="/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="دعوة خطوبة حسين و جومانا">
+  <meta property="og:url" content="/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="دعوة خطوبة حسين و جومانا 💍">
+  <meta name="twitter:image" content="/assets/og-image.jpg">
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="modulepreload" href="/config.js">
+  <script type="module" src="/app.js"></script>
+  <noscript><link rel="stylesheet" href="/noscript.css"></noscript>
+</head>
+<body class="is-locked">
+  <a class="skip-link" href="#invitation">تخطي إلى الدعوة</a>
+
+  <!-- ============ 1. Opening: sealed envelope ============ -->
+  <div class="gate" id="gate">
+    <div class="gate__sky" aria-hidden="true"></div>
+    <div class="gate__inner">
+      <p class="gate__kicker">دعوة خاصة لحضرتك</p>
+      <button class="envelope" id="open-envelope" type="button" aria-label="افتح الدعوة">
+        <span class="envelope__back" aria-hidden="true"></span>
+        <span class="envelope__letter" aria-hidden="true">
+          <span class="envelope__letter-line">بكل الحب</span>
+          <span class="envelope__letter-names"><span data-bind="groom"></span> <span class="amp">&amp;</span> <span data-bind="bride"></span></span>
+        </span>
+        <span class="envelope__front" aria-hidden="true"></span>
+        <span class="envelope__flap" aria-hidden="true"></span>
+        <span class="seal" aria-hidden="true">
+          <span class="seal__ring"></span>
+          <span class="seal__text"><span data-bind="groomInitial"></span><small>&amp;</small><span data-bind="brideInitial"></span></span>
+        </span>
+      </button>
+      <p class="gate__hint"><span class="gate__tap" aria-hidden="true"></span>اضغط على الختم وافتح الدعوة</p>
+    </div>
+  </div>
+
+  <!-- ============ 2. Hero ============ -->
+  <header class="hero" id="hero">
+    <canvas class="petals" id="petals" aria-hidden="true"></canvas>
+    <div class="hero__content">
+      <svg class="crown" viewBox="0 0 120 60" aria-hidden="true">
+        <path d="M10 50 L18 16 L38 36 L60 6 L82 36 L102 16 L110 50 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M10 56 H110" stroke="currentColor" stroke-width="2"/>
+        <circle cx="18" cy="14" r="3" fill="currentColor"/><circle cx="60" cy="4" r="3.4" fill="currentColor"/><circle cx="102" cy="14" r="3" fill="currentColor"/>
+        <circle cx="60" cy="36" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      </svg>
+      <p class="hero__kicker reveal">بكل فرحة وحب، ندعوكم لحضور حفل</p>
+      <p class="hero__event reveal" data-bind="eventTitle">خطوبة</p>
+      <h1 class="names reveal">
+        <span class="names__one shimmer" data-bind="groom">حسين</span>
+        <span class="names__amp" aria-label="و">&amp;</span>
+        <span class="names__two shimmer" data-bind="bride">جومانا</span>
+      </h1>
+      <p class="hero__date reveal"><span data-bind="dateText"></span><span class="dot" aria-hidden="true"></span><span data-bind="venueName"></span></p>
+    </div>
+    <a class="scroll-cue" href="#invitation" aria-label="انزل للدعوة"><span></span></a>
+  </header>
+
+  <main>
+    <!-- ============ 3. Invitation message ============ -->
+    <section class="section invite" id="invitation" aria-labelledby="invite-title">
+      <div class="ornament reveal" aria-hidden="true"><span></span><i></i><span></span></div>
+      <h2 class="section__title reveal" id="invite-title">أهلاً بيكم في فرحتنا</h2>
+      <p class="invite__text reveal">
+        بقلوب مليانة فرحة وامتنان، يسعدنا ويشرّفنا إنكم تكونوا معانا
+        في ليلة من أحلى ليالي عمرنا… ليلة خطوبة
+        <strong data-bind="groom">حسين</strong> و<strong data-bind="bride">جومانا</strong>.
+        وجودكم هو اللي هيكمّل فرحتنا وينوّر ليلتنا.
+      </p>
+      <figure class="verse reveal">
+        <blockquote class="verse__text" data-bind="verseText"></blockquote>
+        <figcaption class="verse__source" data-bind="verseSource"></figcaption>
+      </figure>
+      <p class="blessing reveal" data-bind="blessing"></p>
+    </section>
+
+    <!-- ============ 4. Countdown ============ -->
+    <section class="section countdown" id="countdown" aria-labelledby="countdown-title">
+      <h2 class="section__title reveal" id="countdown-title">باقي على الفرحة</h2>
+      <div class="timer reveal" id="timer" role="timer" aria-live="off">
+        <div class="timer__unit"><span class="timer__num" id="cd-days">٠٠</span><span class="timer__label">يوم</span></div>
+        <div class="timer__unit"><span class="timer__num" id="cd-hours">٠٠</span><span class="timer__label">ساعة</span></div>
+        <div class="timer__unit"><span class="timer__num" id="cd-minutes">٠٠</span><span class="timer__label">دقيقة</span></div>
+        <div class="timer__unit"><span class="timer__num" id="cd-seconds">٠٠</span><span class="timer__label">ثانية</span></div>
+      </div>
+      <div class="celebrate" id="celebrate" hidden>
+        <p class="celebrate__title">جه اليوم المنتظر! 🎉</p>
+        <p class="celebrate__text">ألف مبروك لـ<span data-bind="groom"></span> و<span data-bind="bride"></span>… ربنا يتمّم بخير ويسعد قلوبكم</p>
+      </div>
+    </section>
+
+    <!-- ============ 5. Event card ============ -->
+    <section class="section details" id="details" aria-labelledby="details-title">
+      <h2 class="section__title reveal" id="details-title">تفاصيل الحفل</h2>
+      <article class="ticket reveal">
+        <div class="ticket__frame">
+          <p class="ticket__head">حفل خطوبة <span data-bind="groom"></span> و<span data-bind="bride"></span></p>
+          <dl class="ticket__rows">
+            <div class="ticket__row">
+              <dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>اليوم</dt>
+              <dd data-bind="dateText"></dd>
+            </div>
+            <div class="ticket__row">
+              <dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>الساعة</dt>
+              <dd data-bind="timeText"></dd>
+            </div>
+            <div class="ticket__row">
+              <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>المكان</dt>
+              <dd><span data-bind="venueName"></span><small class="ticket__address" data-bind="venueAddress"></small></dd>
+            </div>
+          </dl>
+          <div class="ticket__actions">
+            <a class="btn btn--gold" id="btn-map" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
+              افتح الموقع على جوجل ماب
+            </a>
+            <div class="cal">
+              <button class="btn btn--ghost" id="btn-calendar" type="button" aria-expanded="false" aria-controls="cal-menu">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15h4"/></svg>
+                أضف للتقويم
+              </button>
+              <div class="cal__menu" id="cal-menu" hidden>
+                <a id="cal-google" href="#" target="_blank" rel="noopener">تقويم جوجل</a>
+                <a id="cal-ics" href="/calendar.ics" download="khetba.ics">آيفون / Outlook</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ 6. RSVP ============ -->
+    <section class="section rsvp" id="rsvp" aria-labelledby="rsvp-title">
+      <h2 class="section__title reveal" id="rsvp-title">أكّد حضورك</h2>
+      <p class="section__lead reveal">عشان نستقبلكم أحلى استقبال، طمّنونا هتشرفونا ولا لأ</p>
+      <form class="card form reveal" id="rsvp-form" novalidate>
+        <div class="field">
+          <label for="rsvp-name">الاسم</label>
+          <input id="rsvp-name" name="name" type="text" maxlength="40" autocomplete="name" placeholder="اكتب اسمك" required>
+        </div>
+        <fieldset class="field">
+          <legend>هتشرفونا؟</legend>
+          <div class="choice" role="radiogroup">
+            <label class="choice__opt"><input type="radio" name="attend" value="yes" checked><span>هنشرف بإذن الله</span></label>
+            <label class="choice__opt"><input type="radio" name="attend" value="no"><span>للأسف مش هقدر</span></label>
+          </div>
+        </fieldset>
+        <div class="field" id="rsvp-count-field">
+          <label for="rsvp-count">عدد الأفراد</label>
+          <div class="stepper">
+            <button type="button" class="stepper__btn" id="count-plus" aria-label="زوّد">+</button>
+            <input id="rsvp-count" name="count" type="number" inputmode="numeric" min="1" max="20" value="1">
+            <button type="button" class="stepper__btn" id="count-minus" aria-label="قلّل">−</button>
+          </div>
+        </div>
+        <p class="form__error" id="rsvp-error" role="alert"></p>
+        <button class="btn btn--gold btn--block" id="rsvp-submit" type="submit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.3 2 2.4 4.2 4.6 4.6l1.2-1.2 1.8.8-.4 1.6c-3.6.4-7.4-3.4-7-7l1.6-.4.8 1.8z"/></svg>
+          ابعت التأكيد على واتساب
+        </button>
+      </form>
+    </section>
+
+    <!-- ============ 7. Public wishes wall ============ -->
+    <section class="section wishes" id="wishes" aria-labelledby="wishes-title">
+      <h2 class="section__title reveal" id="wishes-title">حائط التهاني</h2>
+      <p class="section__lead reveal">اكتبوا كلمة حلوة للعرسان… هتفضل ذكرى جميلة</p>
+
+      <form class="card form reveal" id="wish-form" novalidate>
+        <div class="field">
+          <label for="wish-name">اسمك</label>
+          <input id="wish-name" name="name" type="text" maxlength="40" autocomplete="name" placeholder="مثلاً: خالة منى" required>
+        </div>
+        <fieldset class="field">
+          <legend>الرسالة لمين؟</legend>
+          <div class="choice choice--three" role="radiogroup" id="wish-recipient">
+            <label class="choice__opt"><input type="radio" name="recipient" value="groom"><span data-bind="groom">حسين</span></label>
+            <label class="choice__opt"><input type="radio" name="recipient" value="bride"><span data-bind="bride">جومانا</span></label>
+            <label class="choice__opt"><input type="radio" name="recipient" value="both" checked><span>العروسين</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="wish-message">رسالتك</label>
+          <textarea id="wish-message" name="message" rows="4" maxlength="300" placeholder="اكتب تهنئتك هنا…" required></textarea>
+          <span class="field__count" id="wish-count" aria-live="polite">٠ / ٣٠٠</span>
+        </div>
+        <!-- honeypot: real people never see or fill this -->
+        <div class="hp" aria-hidden="true">
+          <label for="wish-website">Website</label>
+          <input id="wish-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <p class="notice">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+          تنبيه: رسالتك واسمك هيظهروا لكل اللي معاه رابط الدعوة.
+        </p>
+        <p class="form__error" id="wish-error" role="alert"></p>
+        <button class="btn btn--gold btn--block" id="wish-submit" type="submit">انشر التهنئة</button>
+      </form>
+
+      <div class="wall">
+        <div class="tabs" role="tablist" aria-label="فلترة التهاني" id="wish-tabs">
+          <button class="tab is-active" role="tab" aria-selected="true" data-filter="all" id="tab-all">الكل <b data-count="all">٠</b></button>
+          <button class="tab" role="tab" aria-selected="false" data-filter="groom" id="tab-groom">لـ<span data-bind="groom"></span> <b data-count="groom">٠</b></button>
+          <button class="tab" role="tab" aria-selected="false" data-filter="bride" id="tab-bride">لـ<span data-bind="bride"></span> <b data-count="bride">٠</b></button>
+          <button class="tab" role="tab" aria-selected="false" data-filter="both" id="tab-both">للعروسين <b data-count="both">٠</b></button>
+        </div>
+        <div class="wall__list" id="wish-list" aria-live="polite"></div>
+        <p class="wall__empty" id="wish-empty" hidden>لسه مفيش تهاني هنا… كن أول واحد يكتب ✨</p>
+        <p class="wall__status" id="wish-status"></p>
+      </div>
+    </section>
+
+    <!-- ============ 9. Closing ============ -->
+    <section class="closing" id="closing" aria-labelledby="closing-title">
+      <canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
+      <div class="closing__content">
+        <div class="ornament" aria-hidden="true"><span></span><i></i><span></span></div>
+        <h2 class="closing__title" id="closing-title">مستنيينكم تنوّروا فرحتنا</h2>
+        <p class="closing__names"><span data-bind="groom"></span> <span class="amp">&amp;</span> <span data-bind="bride"></span></p>
+        <p class="closing__date" data-bind="dateText"></p>
+        <div class="closing__actions">
+          <button class="btn btn--gold" id="btn-celebrate" type="button">زغرطوا معانا 🎉</button>
+          <button class="btn btn--ghost" id="btn-share-bottom" type="button">شارك الدعوة مع حبايبك</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 8. Floating controls ============ -->
+  <div class="fab" id="fab" hidden>
+    <button class="fab__btn" id="btn-music" type="button" aria-pressed="true" aria-label="إيقاف الموسيقى">
+      <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+      <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path d="M3 3l18 18"/></svg>
+      <span class="fab__eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <button class="fab__btn" id="btn-share" type="button" aria-label="شارك الدعوة">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
+    </button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+  <audio id="bg-music" loop preload="none"></audio>
+  <noscript><p class="noscript">من فضلك فعّل الجافاسكريبت لعرض الدعوة كاملة.</p></noscript>
+</body>
+</html>

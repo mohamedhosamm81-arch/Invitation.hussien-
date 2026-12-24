@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=block">
+<style>
+  :root { --gold:#d4af6a; --gold-l:#f3dfa8; --gold-p:#fbeec6; --gold-d:#a07a3a; --ivory:#f6efe1; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: "Tajawal", sans-serif; color: var(--ivory);
+    background:
+      radial-gradient(1.4px 1.4px at 8% 20%, #fff4d6, transparent 60%),
+      radial-gradient(1px 1px at 18% 70%, #fff4d6, transparent 60%),
+      radial-gradient(1.6px 1.6px at 30% 12%, #fff4d6, transparent 60%),
+      radial-gradient(1px 1px at 72% 82%, #fff4d6, transparent 60%),
+      radial-gradient(1.4px 1.4px at 88% 26%, #fff4d6, transparent 60%),
+      radial-gradient(1px 1px at 94% 64%, #fff4d6, transparent 60%),
+      radial-gradient(1.2px 1.2px at 60% 8%, #fff4d6, transparent 60%),
+      radial-gradient(45% 60% at 50% 50%, rgba(212,175,106,.18), transparent 70%),
+      radial-gradient(120% 90% at 50% 0%, #17285a, #0a1330 55%, #060b1c);
+    display: grid; place-items: center; position: relative;
+  }
+  .frame { position: absolute; inset: 22px; border: 1.5px solid rgba(212,175,106,.55); border-radius: 6px; }
+  .frame::after { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(212,175,106,.28); border-radius: 3px; }
+  .corner { position: absolute; width: 70px; height: 70px; border: 2px solid var(--gold); }
+  .c1 { top: 40px; right: 40px; border-left: 0; border-bottom: 0; } .c2 { top: 40px; left: 40px; border-right: 0; border-bottom: 0; }
+  .c3 { bottom: 40px; right: 40px; border-left: 0; border-top: 0; } .c4 { bottom: 40px; left: 40px; border-right: 0; border-top: 0; }
+  .arch {
+    position: relative; width: 640px; height: 520px; margin-top: 60px;
+    border: 1.5px solid rgba(212,175,106,.6); border-bottom: 0; border-radius: 999px 999px 0 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-top: 30px;
+  }
+  .arch::after { content: ""; position: absolute; inset: 12px 12px 0; border: 1px solid rgba(212,175,106,.3); border-bottom: 0; border-radius: 999px 999px 0 0; }
+  .crown { position: absolute; top: -30px; width: 92px; padding: 0 14px; color: var(--gold); background: #0f1d44; }
+  .kicker { font-size: 30px; color: rgba(246,239,225,.85); font-weight: 500; }
+  .event { font-family: "Aref Ruqaa", serif; font-size: 48px; color: var(--gold-l); margin-top: -4px; }
+  .names {
+    font-family: "Aref Ruqaa", serif; font-weight: 700; font-size: 132px; line-height: 1.1;
+    background: linear-gradient(100deg, var(--gold-d), var(--gold) 25%, var(--gold-p) 48%, #fffdf4 52%, var(--gold-p) 58%, var(--gold) 78%, var(--gold-d));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 6px 24px rgba(212,175,106,.35));
+    padding: 0 20px;
+  }
+  .names .amp { font-size: 70px; vertical-align: middle; padding: 0 8px; }
+  .when { margin-top: 26px; display: flex; gap: 18px; align-items: center; font-size: 31px; font-weight: 700; }
+  .when i { width: 9px; height: 9px; background: var(--gold); transform: rotate(45deg); }
+  .seal {
+    position: absolute; bottom: 64px; left: 92px; width: 120px; height: 120px; border-radius: 50%;
+    display: grid; place-items: center; font-family: "Aref Ruqaa", serif; font-weight: 700; font-size: 40px; color: #3b2a12;
+    background: radial-gradient(circle at 35% 30%, #fbeec6, transparent 40%), radial-gradient(circle, #d4af6a, #a07a3a 70%, #6e5024);
+    box-shadow: 0 10px 30px rgba(0,0,0,.5), inset 0 -4px 8px rgba(60,40,15,.5);
+    transform: rotate(-12deg);
+  }
+  .seal::before { content: ""; position: absolute; inset: 10px; border-radius: 50%; border: 1.5px dashed rgba(60,40,15,.5); }
+  .seal.r { left: auto; right: 92px; transform: rotate(12deg); }
+</style>
+</head>
+<body>
+  <div class="frame"></div>
+  <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+  <div class="arch">
+    <svg class="crown" viewBox="0 0 120 60"><path d="M10 50 L18 16 L38 36 L60 6 L82 36 L102 16 L110 50 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M10 56 H110" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="36" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    <p class="kicker">بكل فرحة ندعوكم لحضور حفل</p>
+    <p class="event">خطوبة</p>
+    <p class="names">حسين<span class="amp">&amp;</span>جومانا</p>
+    <p class="when"><span>الأربعاء ٢٠ يناير ٢٠٢٧</span><i></i><span>٨ مساءً</span><i></i><span>قاعة الملك</span></p>
+  </div>
+  <div class="seal">ح&amp;ج</div>
+</body>
+</html>
