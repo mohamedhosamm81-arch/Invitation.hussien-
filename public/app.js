@@ -170,10 +170,13 @@ function startPetals() {
   for (let i = 0; i < count; i++) petals.push(make(true));
   addEventListener("resize", resize);
 
-  function draw() {
+  let lastT = performance.now();
+  function draw(t) {
+    const dt = Math.min((t - lastT) / 16.667, 2.5);
+    lastT = t;
     ctx.clearRect(0, 0, w, h);
     for (const p of petals) {
-      p.sway += 0.015; p.y += p.vy; p.x += p.vx + Math.sin(p.sway) * 0.4; p.rot += p.vr;
+      p.sway += 0.015 * dt; p.y += p.vy * dt; p.x += (p.vx + Math.sin(p.sway) * 0.4) * dt; p.rot += p.vr * dt;
       if (p.y > h + 20) Object.assign(p, make(false));
       ctx.save();
       ctx.translate(p.x, p.y); ctx.rotate(p.rot);
@@ -190,7 +193,7 @@ function startPetals() {
   new IntersectionObserver(([e]) => {
     running = e.isIntersecting && !document.hidden;
     cancelAnimationFrame(raf);
-    if (running) raf = requestAnimationFrame(draw);
+    if (running) { lastT = performance.now(); raf = requestAnimationFrame(draw); }
   }).observe(hero);
 }
 
@@ -217,10 +220,13 @@ function confettiBurst() {
     };
   });
   const start = performance.now();
+  let lastT = start;
   (function frame(t) {
+    const dt = Math.min((t - lastT) / 16.667, 2.5);
+    lastT = t;
     ctx.clearRect(0, 0, w, h);
     for (const p of parts) {
-      p.vy += 0.25; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      p.vy += 0.25 * dt; p.vx *= Math.pow(0.985, dt); p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
       ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
       ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
       ctx.restore();
@@ -236,7 +242,7 @@ function startFireworks() {
   const ctx = canvas.getContext("2d");
   const section = $("#closing");
   const dpr = Math.min(devicePixelRatio || 1, 2);
-  let w, h, rockets = [], sparks = [], running = false, raf, lastLaunch = 0;
+  let w, h, rockets = [], sparks = [], running = false, raf, lastLaunch = 0, lastT = performance.now();
   function resize() {
     w = section.clientWidth; h = section.clientHeight;
     canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -254,19 +260,22 @@ function startFireworks() {
     }
   }
   function frame(t) {
+    const dt = Math.min((t - lastT) / 16.667, 2.5);
+    lastT = t;
     ctx.globalCompositeOperation = "destination-out";
     ctx.fillStyle = "rgba(0,0,0,0.22)";
     ctx.fillRect(0, 0, w, h);
     ctx.globalCompositeOperation = "lighter";
     if (t - lastLaunch > 900 + Math.random() * 700) { launch(); lastLaunch = t; }
     rockets = rockets.filter((r) => {
-      r.y += r.vy; r.vy *= 0.985;
+      r.y += r.vy * dt; r.vy *= Math.pow(0.985, dt);
       ctx.fillStyle = r.c; ctx.beginPath(); ctx.arc(r.x, r.y, 2, 0, 7); ctx.fill();
       if (r.y <= r.ty || r.vy > -1) { explode(r); return false; }
       return true;
     });
     sparks = sparks.filter((s) => {
-      s.vy += 0.035; s.vx *= 0.985; s.vy *= 0.985; s.x += s.vx; s.y += s.vy; s.life -= 0.012;
+      const drag = Math.pow(0.985, dt);
+      s.vy += 0.035 * dt; s.vx *= drag; s.vy *= drag; s.x += s.vx * dt; s.y += s.vy * dt; s.life -= 0.012 * dt;
       ctx.globalAlpha = Math.max(0, s.life); ctx.fillStyle = s.c;
       ctx.beginPath(); ctx.arc(s.x, s.y, 1.7, 0, 7); ctx.fill();
       ctx.globalAlpha = 1;
@@ -277,7 +286,7 @@ function startFireworks() {
   new IntersectionObserver(([e]) => {
     running = e.isIntersecting;
     cancelAnimationFrame(raf);
-    if (running) raf = requestAnimationFrame(frame);
+    if (running) { lastT = performance.now(); raf = requestAnimationFrame(frame); }
   }, { threshold: 0.2 }).observe(section);
 }
 startFireworks();
@@ -294,7 +303,8 @@ let cdTimer;
 function setNum(el, val) {
   if (el.textContent === val) return;
   el.textContent = val;
-  el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick");
+  el.classList.remove("tick");
+  requestAnimationFrame(() => el.classList.add("tick"));
 }
 function updateCountdown() {
   const diff = eventDate.getTime() - Date.now();
