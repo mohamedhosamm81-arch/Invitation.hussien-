@@ -557,9 +557,9 @@ input:focus, textarea:focus { outline: none; border-color: var(--cafe-500); box-
    8. Floating controls, toast, progress
    ========================================================= */
 .fab {
-  position: fixed; z-index: 40;
-  inset-inline-end: 10px; bottom: calc(10px + var(--safe-b));
-  display: grid; gap: 8px;
+  position: fixed; z-index: 55;
+  inset-inline-end: 12px; bottom: calc(14px + var(--safe-b));
+  display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
   animation: pop .5s var(--ease);
 }
 .fab__btn {
@@ -571,6 +571,14 @@ input:focus, textarea:focus { outline: none; border-color: var(--cafe-500); box-
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   box-shadow: 0 10px 24px -8px hsl(25 36% 20% / .28), inset 0 0 0 1px var(--line-strong);
   transition: transform .2s var(--ease);
+}
+.fab__pill {
+  width: auto; height: 44px; padding: 0 16px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 7px;
+  font-weight: 700; font-size: .95rem;
+  color: var(--white);
+  background: linear-gradient(180deg, var(--cafe-500), var(--cafe-700));
+  box-shadow: 0 12px 24px -10px hsl(25 36% 20% / .45), inset 0 1px 0 hsl(36 60% 85% / .35);
 }
 .fab__btn:active { transform: scale(.94); }
 #btn-music .ico-off { display: none; }

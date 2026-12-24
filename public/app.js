@@ -308,11 +308,18 @@ async function share() {
   }
 }
 const zaghroutaAudio = $("#zaghrouta-audio");
-if (zaghroutaAudio && CONFIG.zaghroutaSound) zaghroutaAudio.src = CONFIG.zaghroutaSound;
+if (zaghroutaAudio && CONFIG.zaghroutaSound) {
+  zaghroutaAudio.src = CONFIG.zaghroutaSound;
+  zaghroutaAudio.volume = 1;
+  zaghroutaAudio.load();
+}
 function celebrateZaghrouta() {
   if (zaghroutaAudio && CONFIG.zaghroutaSound) {
-    zaghroutaAudio.currentTime = 0;
-    zaghroutaAudio.play().catch(() => {});
+    try {
+      if (zaghroutaAudio.readyState > 0 && zaghroutaAudio.currentTime > 0) zaghroutaAudio.currentTime = 0;
+      const p = zaghroutaAudio.play();
+      if (p && p.catch) p.catch(() => {});
+    } catch {}
   }
   if (reduceMotion.matches) toast("🎉 ألف مبروك! 🎉");
   else confettiBurst();
