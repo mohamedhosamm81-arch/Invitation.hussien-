@@ -328,33 +328,6 @@ updateCountdown();
 cdTimer = setInterval(updateCountdown, 1000);
 
 /* =========================================================
-   5. Map + calendar
-   ========================================================= */
-$("#btn-map").href = CONFIG.venue.mapUrl;
-const toUTC = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-const endDate = new Date(eventDate.getTime() + (CONFIG.eventDurationHours || 4) * 3600e3);
-const calTitle = `${CONFIG.eventTitle} ${CONFIG.groom.ar} و${CONFIG.bride.ar}`;
-$("#cal-google").href =
-  "https://calendar.google.com/calendar/render?" +
-  new URLSearchParams({
-    action: "TEMPLATE",
-    text: calTitle,
-    dates: `${toUTC(eventDate)}/${toUTC(endDate)}`,
-    details: `مستنيينكم تنوّروا فرحتنا 💍\n${pageUrl()}`,
-    location: [CONFIG.venue.name, CONFIG.venue.address].filter(Boolean).join("، "),
-    ctz: CONFIG.timeZone,
-  });
-const calBtn = $("#btn-calendar"), calMenu = $("#cal-menu");
-function toggleCal(open) {
-  calMenu.hidden = !open;
-  calBtn.setAttribute("aria-expanded", String(open));
-}
-calBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleCal(calMenu.hidden); });
-document.addEventListener("click", (e) => { if (!calMenu.hidden && !calMenu.contains(e.target)) toggleCal(false); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") toggleCal(false); });
-calMenu.addEventListener("click", () => setTimeout(() => toggleCal(false), 50));
-
-/* =========================================================
    8. Share
    ========================================================= */
 async function share() {
