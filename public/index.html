@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>دعوة خطوبة حسين و جومانا</title>
   <meta name="description" content="يسعدنا حضوركم ومشاركتكم فرحتنا — الأربعاء ٢٠ يناير ٢٠٢٧، الساعة ٨ مساءً في قاعة الملك">
-  <meta name="theme-color" content="#F8F4EB">
+  <meta name="theme-color" content="#5E2334">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -25,33 +25,27 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=4">
-  <link rel="modulepreload" href="/config.js?v=4">
-  <script type="module" src="/app.js?v=4"></script>
+  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="modulepreload" href="/config.js?v=5">
+  <script type="module" src="/app.js?v=5"></script>
   <noscript><link rel="stylesheet" href="/noscript.css"></noscript>
 </head>
 <body class="is-locked">
   <a class="skip-link" href="#invitation">تخطي إلى الدعوة</a>
 
-  <!-- ============ 1. Opening: sealed envelope ============ -->
+  <!-- ============ 1. Opening: Velvet Split Doors + Rose-Gold Seal ============ -->
   <div class="gate" id="gate">
-    <div class="gate__sky" aria-hidden="true"></div>
+    <div class="gate__door gate__door--right" aria-hidden="true"></div>
+    <div class="gate__door gate__door--left" aria-hidden="true"></div>
     <div class="gate__inner">
-      <p class="gate__kicker">دعوة خاصة لحضرتك</p>
-      <button class="envelope" id="open-envelope" type="button" aria-label="افتح الدعوة">
-        <span class="envelope__back" aria-hidden="true"></span>
-        <span class="envelope__letter" aria-hidden="true">
-          <span class="envelope__letter-line">بكل الحب</span>
-          <span class="envelope__letter-names"><span data-bind="groom"></span> <span class="amp">&amp;</span> <span data-bind="bride"></span></span>
-        </span>
-        <span class="envelope__front" aria-hidden="true"></span>
-        <span class="envelope__flap" aria-hidden="true"></span>
-        <span class="seal" aria-hidden="true">
-          <span class="seal__ring"></span>
-          <span class="seal__text"><span data-bind="groomInitial"></span><small>&amp;</small><span data-bind="brideInitial"></span></span>
-        </span>
+      <p class="gate__kicker">ليلة من العمر</p>
+      <p class="gate__sub">دعوة خاصة لحضور خطوبة <span data-bind="groom">حسين</span> و<span data-bind="bride">جومانا</span></p>
+      <button class="medallion" id="open-envelope" type="button" aria-label="افتح الدعوة">
+        <span class="medallion__halo" aria-hidden="true"></span>
+        <span class="medallion__ring" aria-hidden="true"></span>
+        <span class="medallion__text"><span data-bind="groomInitial">ح</span><small>&amp;</small><span data-bind="brideInitial">ج</span></span>
       </button>
-      <p class="gate__hint"><span class="gate__tap" aria-hidden="true"></span>اضغط على الختم وافتح الدعوة</p>
+      <p class="gate__hint"><span class="gate__tap" aria-hidden="true"></span>اضغط لفتح الدعوة</p>
     </div>
   </div>
 
@@ -59,12 +53,11 @@
   <header class="hero" id="hero">
     <canvas class="petals" id="petals" aria-hidden="true"></canvas>
     <div class="hero__content">
-      <svg class="crown" viewBox="0 0 120 60" aria-hidden="true">
-        <path d="M10 50 L18 16 L38 36 L60 6 L82 36 L102 16 L110 50 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M10 56 H110" stroke="currentColor" stroke-width="2"/>
-        <circle cx="18" cy="14" r="3" fill="currentColor"/><circle cx="60" cy="4" r="3.4" fill="currentColor"/><circle cx="102" cy="14" r="3" fill="currentColor"/>
-        <circle cx="60" cy="36" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      </svg>
+      <figure class="cameo reveal" id="couple-polaroid">
+        <div class="cameo__frame">
+          <img id="couple-photo" src="/assets/couple.jpg" alt="حسين وجومانا" loading="eager" decoding="async">
+        </div>
+      </figure>
       <p class="hero__kicker reveal">بكل فرحة وحب، ندعوكم لحضور حفل</p>
       <p class="hero__event reveal" data-bind="eventTitle">خطوبة</p>
       <h1 class="names reveal">
@@ -72,11 +65,10 @@
         <span class="names__amp" aria-label="و">&amp;</span>
         <span class="names__two shimmer" data-bind="bride">جومانا</span>
       </h1>
-      <figure class="polaroid reveal" id="couple-polaroid">
-        <img id="couple-photo" src="/assets/couple.jpg" alt="حسين وجومانا" loading="eager" decoding="async">
-        <figcaption class="polaroid__cap"><span data-bind="groom">حسين</span> <span class="amp">&amp;</span> <span data-bind="bride">جومانا</span></figcaption>
-      </figure>
-      <p class="hero__date reveal"><span data-bind="dateText"></span><span class="dot" aria-hidden="true"></span><span data-bind="venueName"></span></p>
+      <div class="hero__pills reveal">
+        <span class="hero__pill" data-bind="dateText"></span>
+        <span class="hero__pill" data-bind="venueName"></span>
+      </div>
     </div>
     <a class="scroll-cue" href="#invitation" aria-label="انزل للدعوة"><span></span></a>
   </header>
