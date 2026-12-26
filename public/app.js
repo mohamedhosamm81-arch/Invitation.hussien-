@@ -1,4 +1,4 @@
-import CONFIG from "./config.js";
+import CONFIG from "./config.js?v=8";
 
 /* =========================================================
    Helpers
@@ -308,48 +308,18 @@ async function share() {
   }
 }
 const zaghroutaAudio = $("#zaghrouta-audio");
-let audioCtx = null, zaghroutaBuffer = null, zaghroutaLoading = false;
-function loadZaghroutaBuffer() {
-  if (zaghroutaLoading || zaghroutaBuffer || !CONFIG.zaghroutaSound) return;
-  const Ctx = window.AudioContext || window.webkitAudioContext;
-  if (!Ctx) return;
-  zaghroutaLoading = true;
-  audioCtx = audioCtx || new Ctx();
-  fetch(CONFIG.zaghroutaSound)
-    .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
-    .then((buf) => audioCtx.decodeAudioData(buf))
-    .then((decoded) => { zaghroutaBuffer = decoded; })
-    .catch(() => {});
-}
-if (CONFIG.zaghroutaSound) {
-  if (zaghroutaAudio) zaghroutaAudio.volume = 1;
-  loadZaghroutaBuffer();
-}
-function playAudioFallback() {
-  if (!zaghroutaAudio || !CONFIG.zaghroutaSound) return;
-  try {
-    zaghroutaAudio.pause();
-    if (zaghroutaAudio.readyState > 0) zaghroutaAudio.currentTime = 0;
-    const p = zaghroutaAudio.play();
-    if (p && p.catch) p.catch(() => {});
-  } catch {}
+const zaghroutaSrc = CONFIG.zaghroutaSound || "/assets/zaghrouta.mp3";
+if (zaghroutaAudio) {
+  zaghroutaAudio.volume = 1;
+  if (!zaghroutaAudio.getAttribute("src")) zaghroutaAudio.src = zaghroutaSrc;
 }
 function celebrateZaghrouta() {
-  if (audioCtx && zaghroutaBuffer) {
-    const startBuf = () => {
-      try {
-        const src = audioCtx.createBufferSource();
-        src.buffer = zaghroutaBuffer;
-        src.connect(audioCtx.destination);
-        src.start(0);
-      } catch {
-        playAudioFallback();
-      }
-    };
-    if (audioCtx.state === "running") startBuf();
-    else audioCtx.resume().then(startBuf).catch(playAudioFallback);
-  } else {
-    playAudioFallback();
+  if (zaghroutaAudio) {
+    try {
+      if (zaghroutaAudio.readyState > 0) zaghroutaAudio.currentTime = 0;
+      const p = zaghroutaAudio.play();
+      if (p && p.catch) p.catch(() => {});
+    } catch {}
   }
   if (reduceMotion.matches) toast("🎉 ألف مبروك! 🎉");
   else confettiBurst();
