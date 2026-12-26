@@ -110,7 +110,7 @@ function startPetals() {
   const hero = $("#hero");
   const dpr = Math.min(devicePixelRatio || 1, 2);
   let w, h, petals = [], running = true, raf;
-  const colors = ["#d6b896", "#b88b61", "#efe3d3", "#8c623d", "#f8f1e7"];
+  const colors = ["#C6A66B", "#DED0B2", "#1B5143", "#F8F4EB", "#E8DDC9"];
 
   function resize() {
     w = hero.clientWidth; h = hero.clientHeight;
@@ -160,7 +160,7 @@ function startPetals() {
 /* =========================================================
    Confetti + fireworks (shared particle engine)
    ========================================================= */
-const GOLDS = ["#a6774e", "#d6b896", "#654834", "#f5ede0", "#c89f72", "#ffffff"];
+const GOLDS = ["#C6A66B", "#DED0B2", "#F8F4EB", "#1B5143", "#E8DDC9", "#FFFFFF"];
 function confettiBurst() {
   if (reduceMotion.matches) return;
   const canvas = $("#confetti");
